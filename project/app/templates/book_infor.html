@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ my_book.ten_sach }}</title>
+</head>
+<body>
+
+<h1>{{ my_book.ten_sach }}</h1>
+<p>ID: {{ my_book.id_sach }}</p>
+<p>Tác giả: <a href="/tac_gia/details/{{ my_book.ma_tac_gia.id_tac_gia }}">{{ my_book.ma_tac_gia.ten_tac_gia }}</a></p>
+<p>Nhà xuất bản: {{ my_book.ma_nxb }}</p>
+<hr>
+
+<table>
+  <thead>
+    <tr>
+      <th>Thông tin về sách: {{my_book.ten_sach}}  
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Thể loại</td>
+      <!-- <td>{{my_book.INFOR.the_loai | default:"Chưa có thông tin"}}</td> -->
+      <td>{{thong_tin.the_loai | default:"Chưa có thông tin"}}</td>
+    </tr>
+    <tr>
+      <td>Năm xuất bản</td>
+      <!-- <td>{{my_book.INFOR.nam_xuat_ban | default:"Chưa có thông tin"}}</td> -->
+      <td>{{thong_tin.nam_xuat_ban | default:"Chưa có thông tin"}}</td>
+    </tr>
+    <tr>
+      <td>Đánh giá</td>
+      <!-- <td>{{my_book.INFOR.danh_gia | default:"Chưa có thông tin"}}</td> -->
+      <td>{{thong_tin.danh_gia | default:"Chưa có thông tin"}}</td>
+    </tr><tr>
+      <td>Trang đọc dở</td>
+      <!-- <td>{{my_book.INFOR.trang_tiep_tuc | default:"Chưa có thông tin"}}</td> -->
+      <td>{{thong_tin.trang_tiep_tuc | default:"Chưa có thông tin"}}</td>
+    </tr><tr>
+      <td>Nguồn gốc</td> 
+      <!-- <td>{{my_book.INFOR.nguon_goc | default:"Chưa có thông tin"}}</td> -->
+      <td>{{thong_tin.nguon_goc | default:"Chưa có thông tin"}}</td>
+    </tr><tr>
+      <td>Vị trí sách</td>
+      <!-- <td>{{my_book.INFOR.vi_tri_sach | default:"Chưa có thông tin"}}</td> -->
+      <td>{{thong_tin.vi_tri_sach | default:"Chưa có thông tin"}}</td>
+    </tr>
+  </tbody>
+</table>
+<hr>
+
+<!-- Nút hiện form chỉnh sửa -->
+<button type="button" onclick="document.getElementById('edit-form').style.display='block'">Chỉnh sửa thông tin sách</button>
+
+<!-- Form chỉnh sửa thông tin sách -->
+<form method="post" id="edit-form" style="display:none;">
+  {% csrf_token %}
+
+  <h3>Thông tin sách:</h3>
+  {{ sach_form.as_p }}
+
+  <h3>Tác giả:</h3>
+  {{ tacgia_form.as_p }}
+
+  <h3>Nhà xuất bản:</h3>
+  {{ nxb_form.as_p }}
+
+  <h3>Thông tin bổ sung:</h3>
+  {{ thongtin_form.as_p }}
+
+  <button type="submit" name="action" value="update">Lưu thay đổi</button>
+  <button type="button" onclick="document.getElementById('edit-form').style.display='none'">Hủy</button>
+</form>
+
+<!-- Form xóa sách -->
+<form method="post" action="{% url 'details' my_book.id_sach %}" onsubmit="return confirm('Bạn có chắc chắn muốn xóa sách này không?');">
+  {% csrf_token %}
+  <button type="submit" name="action" value="delete">Xóa sách</button>
+</form>
+
+<p><a href="/tu_sach">Trở lại Tủ Sách</a></p>
+
+</body>
+</html>
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>{{ my_book.ten_sach }}</title>
+  <script>
+    function toggleEditForm() {
+      var formRows = document.getElementsByClassName("edit-row");
+      for (let row of formRows) {
+        row.style.display = row.style.display === "none" ? "table-row" : "none";
+      }
+    }
+  </script>
+</head>
+<body>
+
+<h1>{{ my_book.ten_sach }} </h1>
+<p>ID: {{ my_book.id_sach }}</p>
+<p>Tác giả: <a href="/tac_gia/details/{{ my_book.ma_tac_gia.id_tac_gia }}">{{ my_book.ma_tac_gia.ten_tac_gia }}</a></p>
+<p>Nhà xuất bản: {{ my_book.ma_nxb }}</p>
+<hr>
+
+<!-- Nút hiện form chỉnh sửa -->
+<!-- <button type="button" onclick="toggleEditForm()">Chỉnh sửa thông tin sách</button>
+
+<form method="post">
+  {% csrf_token %}
+  <table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+      <tr><th colspan="2">Thông tin về sách</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Thể loại</td>
+        <td>{{ thong_tin.the_loai|default:"Chưa có thông tin" }}</td>
+      </tr>
+      <tr class="edit-row" style="display: none;">
+        <td colspan="2">{{ thongtin_form.the_loai }}</td>
+      </tr>
+
+      <tr>
+        <td>Năm xuất bản</td>
+        <td>{{ thong_tin.nam_xuat_ban|default:"Chưa có thông tin" }}</td>
+      </tr>
+      <tr class="edit-row" style="display: none;">
+        <td colspan="2">{{ thongtin_form.nam_xuat_ban }}</td>
+      </tr>
+
+      <tr>
+        <td>Đánh giá</td>
+        <td>{{ thong_tin.danh_gia|default:"Chưa có thông tin" }}</td>
+      </tr>
+      <tr class="edit-row" style="display: none;">
+        <td colspan="2">{{ thongtin_form.danh_gia }}</td>
+      </tr>
+
+      <tr>
+        <td>Trang đọc dở</td>
+        <td>{{ thong_tin.trang_tiep_tuc|default:"Chưa có thông tin" }}</td>
+      </tr>
+      <tr class="edit-row" style="display: none;">
+        <td colspan="2">{{ thongtin_form.trang_tiep_tuc }}</td>
+      </tr>
+
+      <tr>
+        <td>Nguồn gốc</td>
+        <td>{{ thong_tin.nguon_goc|default:"Chưa có thông tin" }}</td>
+      </tr>
+      <tr class="edit-row" style="display: none;">
+        <td colspan="2">{{ thongtin_form.nguon_goc }}</td>
+      </tr>
+
+      <tr>
+        <td>Vị trí sách</td>
+        <td>{{ thong_tin.vi_tri_sach|default:"Chưa có thông tin" }}</td>
+      </tr>
+      <tr class="edit-row" style="display: none;">
+        <td colspan="2">{{ thongtin_form.vi_tri_sach }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="edit-row" style="display: none; margin-top: 10px;">
+    <button type="submit" name="action" value="update">Lưu thay đổi</button>
+    <button type="button" onclick="toggleEditForm()">Hủy</button>
+  </div>
+</form> -->
+
+<!-- Nút xóa -->
+<!-- <form method="post" action="{% url 'details' my_book.id_sach %}" onsubmit="return confirm('Bạn có chắc chắn muốn xóa sách này không?');">
+  {% csrf_token %}
+  <button type="submit" name="action" value="delete">Xóa sách</button>
+</form>
+
+<p><a href="/tu_sach">Trở lại Tủ Sách</a></p>
+
+</body>
+</html> -->
+
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>{{ my_book.ten_sach }}</title>
+  <script>
+    function toggleEditForm() {
+      const form = document.getElementById("editForm");
+      form.style.display = form.style.display === "none" ? "block" : "none";
+    }
+  </script>
+</head>
+<body>
+
+<h1>{{ my_book.ten_sach }} </h1>
+  
+<p>ID: {{ my_book.id_sach }}</p>
+<p>Tên tác giả: <a href="/tac_gia/details/{{my_book.ma_tac_gia.id_tac_gia}}"> {{ my_book.ma_tac_gia.ten_tac_gia }} </a></p>
+<p>Tên nhà xuất bản: {{ my_book.ma_nxb }}</p>
+<hr>
+  <table>
+    <thead>
+      <tr>
+        <th>Thông tin về sách: {{my_book.ten_sach}}  
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Thể loại</td> -->
+        <!-- <td>{{my_book.INFOR.the_loai | default:"Chưa có thông tin"}}</td> -->
+        <!-- <td>{{thong_tin.the_loai | default:"Chưa có thông tin"}}</td>
+      </tr>
+      <tr>
+        <td>Năm xuất bản</td> -->
+        <!-- <td>{{my_book.INFOR.nam_xuat_ban | default:"Chưa có thông tin"}}</td> -->
+        <!-- <td>{{thong_tin.nam_xuat_ban | default:"Chưa có thông tin"}}</td>
+      </tr>
+      <tr>
+        <td>Đánh giá</td>   -->
+        <!-- <td>{{my_book.INFOR.danh_gia | default:"Chưa có thông tin"}}</td> -->
+        <!-- <td>{{thong_tin.danh_gia | default:"Chưa có thông tin"}}</td>
+      </tr><tr>
+        <td>Trang đọc dở</td> -->
+        <!-- <td>{{my_book.INFOR.trang_tiep_tuc | default:"Chưa có thông tin"}}</td> -->
+        <!-- <td>{{thong_tin.trang_tiep_tuc | default:"Chưa có thông tin"}}</td>
+      </tr><tr>
+        <td>Nguồn gốc</td> -->
+        <!-- <td>{{my_book.INFOR.nguon_goc | default:"Chưa có thông tin"}}</td> -->
+        <!-- <td>{{thong_tin.nguon_goc | default:"Chưa có thông tin"}}</td>
+      </tr><tr>
+        <td>Vị trí sách</td> -->
+        <!-- <td>{{my_book.INFOR.vi_tri_sach | default:"Chưa có thông tin"}}</td> -->
+        <!-- <td>{{thong_tin.vi_tri_sach | default:"Chưa có thông tin"}}</td>
+      </tr>
+    </tbody>
+  </table> -->
+
+  <!-- Nút hiện form chỉnh sửa -->
+  <!-- <button onclick="toggleEditForm()">Chỉnh sửa thông tin sách</button> -->
+
+  <!-- Form chỉnh sửa (ẩn/hiện khi click) -->
+  <!-- <div id="editForm" style="display: none; margin-top: 20px;">
+    <form method="post" action="{% url 'details' my_book.id_sach %}">
+      {% csrf_token %}
+      <h4>Thông tin sách:</h4>
+      {{ sach_form.as_p }}
+
+      <h4>Thông tin bổ sung:</h4>
+      {{ thongtin_form.as_p }}
+
+      <button type="submit" name="action" value="update">Lưu thay đổi</button>
+      <button type="button" onclick="toggleEditForm()">Hủy</button>
+    </form>
+  </div>
+
+  <form method="post" action="{% url 'details' my_book.id_sach %}" onsubmit="return confirm('Bạn có chắc chắn muốn xóa sách này không?');">
+    {% csrf_token %}
+    <button type="submit" name="action" value="delete">Xóa sách</button>
+  </form> -->
+
+<!-- <form method="post" action="{% url 'details' my_book.id_sach %}" onsubmit="return confirm('Bạn có chắc chắn muốn xóa sách này không?');">
+            {% csrf_token %}
+            <button type="submit">Xóa sách</button>
+          </form>   -->
+
+<!-- <p>Trở lại <a href="/tu_sach">Tủ Sách</a></p>
+
+</body>
+</html>   -->

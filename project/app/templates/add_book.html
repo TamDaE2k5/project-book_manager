@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm sách</title>
+</head>
+<body>
+    <h1>Thêm sách vào tủ sách của bạn</h1>
+    <hr>
+    <form method="post">
+        {% csrf_token %}
+        <label>Tên sách:</label><br>
+        <input type="text" name="ten_sach" required><br>
+      
+        <label>Tác giả:</label><br>
+        <input type="text" name="ten_tac_gia" required><br>
+      
+        <label>Nhà xuất bản:</label><br>
+        <input type="text" name="ten_nxb" required><br>
+      
+        <label>Vị trí NXB (nếu có):</label><br>
+        <input type="text" name="vi_tri_nxb"><br><br>
+      
+        <button type="submit">Thêm sách</button>
+    </form>
+    <p>Nhấn để quay lại <a href="/tu_sach" >Tủ sách</a></p>
+</body>
+</html>

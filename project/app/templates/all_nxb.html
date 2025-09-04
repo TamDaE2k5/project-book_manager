@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin NXB</title>
+</head>
+<body>
+    <h1>Các Nhà xuất bản</h1>
+    <ul>
+        {%for x in nxb%}
+        <li>
+            <a href="details/{{ x.id_nxb }}">{{x.ten_nxb}}</a>
+        </li>
+        {%endfor%}
+    </ul>
+    <button>
+        <a href="/">Nhấn để tới trang chủ</a>
+    </button>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ tac_gia.ten_tac_gia }}</title>
+</head>
+<body>
+
+<h1>{{ tac_gia.ten_tac_gia }} </h1>
+<hr>
+<h3>Danh sách các cuốn sách do {{tac_gia.ten_tac_gia}} viết</h3>
+<ul>
+  {% for sach in tac_gia_viet %}
+  <li>
+    {{sach.ten_sach}}
+  </li>
+  {% endfor %}
+</ul>
+
+<p>Trở lại <a href="/tac_gia">Các Tác Giả</a></p>
+
+</body>
+</html>  

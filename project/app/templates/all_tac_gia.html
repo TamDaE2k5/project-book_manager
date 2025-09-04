@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Thông Tin Tác Giả</title>
+</head>
+<body>
+
+<h1>Các Tác Giả</h1>
+
+<ul>
+  {% for x in tac_gia %}
+    <li><a href="details/{{ x.id_tac_gia }}">{{ x.ten_tac_gia }}</a></li>
+  {% endfor %}
+</ul>
+<button><a href="/">Nhấn để trở về trang chủ</a></button>
+</body>
+</html>    

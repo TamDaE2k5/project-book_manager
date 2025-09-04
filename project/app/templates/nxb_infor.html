@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhà xuất bản {{ nxb.ten_nxb }} </title>
+</head>
+<body>
+    <h1>Nhà xuất bản: {{ nxb.ten_nxb }}</h1>
+    <hr>
+    <h3>Phát hành các cuốn sách</h3>
+    <ul>
+        {%for sach in nxb_phat_hanh%}
+        <li>
+            <p>{{sach.ten_sach}}</p>
+        </li>
+        {%endfor%}
+    </ul>
+
+    <p>Quay trở lại <a href="/nxb">Các nhà xuất bản</a></p>
+</body>
+</html>

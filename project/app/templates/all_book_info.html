@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tủ Sách</title>
+</head>
+<body>
+
+<h1>Tủ Sách Của Bạn</h1>
+  
+<a href="/tu_sach/search">
+  <button>Tìm kiếm</button>
+</a>
+
+<a href="/tu_sach/add">
+  <button>Thêm sách mới vào tủ sách</button>
+</a>
+
+<ul>
+  {% for x in my_book %}
+    <li><a href="details/{{ x.id_sach }}">{{ x.ten_sach }} </a></li>
+  {% endfor %}
+</ul>
+<button>
+  <a href="/">Nhấn để chuyển tới trang chủ</a>
+</button>
+</body>
+</html>    

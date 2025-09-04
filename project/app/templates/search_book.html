@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm kiếm sách</title>
+</head>
+<body>
+    <h1>Tìm gì bạn êy, cung cấp cho tôi thông tin để tôi giúp bạn nhé!</h1>
+    <form method="get" action="{% url 'tim sach' %}">
+        <input type="text" name="q" placeholder="Nhập từ khóa..." value="{{ query }}">
+        <button type="submit">Tìm kiếm</button>
+      </form>
+      
+      {% if query %}
+        <h2>Kết quả cho: "{{ query }}"</h2>
+        {% if ket_qua %}
+          <ul>
+            {% for sach in ket_qua %}
+              <li><a href="{% url 'details' sach.id_sach %}">{{ sach.ten_sach }}</a> - {{ sach.ma_tac_gia.ten_tac_gia }} - {{ sach.ma_nxb.ten_nxb }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>Không tìm thấy sách nào.</p>
+        {% endif %}
+      {% endif %}
+    <p>Nhấn để quay lại <a href="/tu_sach">Tủ sách</a></p>
+</body>
+</html>
